@@ -13,7 +13,6 @@ st.set_page_config(page_title="Galactic Rotation Curve Fitter",layout="wide")
 st.title("Galactic Rotation Curve Fitter")
 st.caption("SPARC  /  175 disk galaxies   ·   3.6 µm photometry   ·   velocities in km/s")
 st.caption('Stephen Amakye · Howard University — Undergraduate Physics Student')
-st.caption('Independent project · No university endorsement · AI-assisted development')
 st.caption('SPARC data by [Lelli, McGaugh & Schombert (2016)](https://doi.org/10.5281/zenodo.16284118) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Reformatted and modeled')
 
 @st.cache_data(max_entries=1)

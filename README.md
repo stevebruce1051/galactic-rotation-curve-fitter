@@ -2,8 +2,6 @@
 
 **Stephen Amakye · Howard University — Undergraduate Physics Student**
 
-Independent work. This project is not an official Howard University research product.
-
 [Research report](research_report/Rotation.pdf) · [Mathematical guide](documentation/Guide.md) · [Deployment and maintenance](DEPLOY.md) · [Data attribution](data/sources.md)
 
 An independent computational astrophysics study of 175 SPARC disk galaxies. Fit Newtonian stars and gas, NFW, Burkert, Einasto and an algebraic MOND relation to the same observed velocities. Inspect every residual and ask how stable the lowest information score is.
@@ -96,4 +94,4 @@ See documentation/Validation.md. The Python analysis and standalone JavaScript c
 
 ## Attribution
 
-Use the original SPARC citation and consult each galaxy's source references. Observational tables by Lelli, McGaugh and Schombert, [SPARC](https://doi.org/10.5281/zenodo.16284118), are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This repository reformats them and includes derived models. The MIT license applies to this project's code only. This is an AI-assisted educational investigation with no institutional endorsement. ChatGPT generated substantial portions of the implementation, analysis scripts, tests, interface and explanatory materials. The project does not claim independent peer review or a discovery.
+Use the original SPARC citation and consult each galaxy's source references. Observational tables by Lelli, McGaugh and Schombert, [SPARC](https://doi.org/10.5281/zenodo.16284118), are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This repository reformats them and includes derived models. The MIT license applies to this project's code only.
