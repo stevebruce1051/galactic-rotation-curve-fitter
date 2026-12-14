@@ -1,0 +1,24 @@
+attempts Counter({'ok': 6094, 'invalid': 21, 'iteration limit': 6, 'insufficient': 4})
+fixed AIC 148 0 19 83 44 2 0 50 39
+fixed AICc 148 1 22 84 36 5 0 50 39
+fixed BIC 148 0 22 86 37 3 0 50 39
+fixed chi2 148 0 1 56 91 0 0 50 39
+free AICc 142 3 24 66 27 22 47 36 22
+near AICc 148 1 27 78 35 7 23 39 39
+far AICc 148 2 20 95 28 3 22 41 43
+face AICc 148 1 24 81 35 7 19 47 42
+edge AICc 148 3 22 86 32 5 14 47 40
+wide AICc 148 1 23 84 35 5 1 49 39
+disagree, flagged, poor 15 91 ['CamB', 'DDO168', 'ESO563-G021', 'F571-8', 'IC4202', 'NGC0801', 'NGC0891', 'NGC1003', 'NGC2403', 'NGC2903', 'NGC2955', 'NGC3726', 'NGC3877', 'NGC4085', 'NGC4217', 'NGC5033', 'NGC5055', 'NGC5371', 'NGC5585', 'NGC5907', 'NGC5985', 'NGC6015', 'NGC6195', 'NGC6674', 'NGC7331', 'UGC00128', 'UGC00191', 'UGC02487', 'UGC02916', 'UGC02953', 'UGC03205', 'UGC03546', 'UGC03580', 'UGC05764', 'UGC06787', 'UGC09037', 'UGC09133', 'UGC11455', 'UGC11914']
+L 6.6785 -0.124
+mass 6.3794 -0.139
+SB 113.46000000000001 -0.097
+T 6.5 0.102
+low 74 Counter({'Burkert': 47, 'NFW': 15, 'Einasto': 8, 'MOND': 3, 'Stars+gas': 1})
+high 74 Counter({'Burkert': 37, 'Einasto': 28, 'NFW': 7, 'MOND': 2})
+inner 75 56 0.40064668169226714
+Stars+gas 117.742 9.351 0 0
+NFW 1.539 -0.12 38 2
+Burkert 0.878 0.01 7 1
+Einasto 0.755 -0.017 73 59
+MOND 11.336 -0.912 0 0

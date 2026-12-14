@@ -1,0 +1,4 @@
+extended rho median 19950348.396 covered 91 of 100 intervals, 0 unavailable
+extended rs median 4.012 covered 91 of 100 intervals, 0 unavailable
+inner rho median 19660214.128 covered 96 of 100 intervals, 0 unavailable
+inner rs median 3.276 covered 72 of 79 intervals, 21 unavailable

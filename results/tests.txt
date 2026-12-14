@@ -1,0 +1,17 @@
+test_catalog (tests.test_physics.Physics.test_catalog) ... ok
+test_failure (tests.test_physics.Physics.test_failure) ... ok
+test_integral (tests.test_physics.Physics.test_integral) ... ok
+test_nfw (tests.test_physics.Physics.test_nfw) ... ok
+test_recovery (tests.test_physics.Physics.test_recovery) ... ok
+test_sign (tests.test_physics.Physics.test_sign) ... ok
+test_geometry (tests.test_pipeline.Pipeline.test_geometry) ... ok
+test_http (tests.test_pipeline.Pipeline.test_http) ... skipped 'Loopback denied: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions'
+test_inventory (tests.test_pipeline.Pipeline.test_inventory) ... ok
+test_ml (tests.test_pipeline.Pipeline.test_ml) ... ok
+test_mond (tests.test_pipeline.Pipeline.test_mond) ... ok
+test_trial (tests.test_pipeline.Pipeline.test_trial) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.056s
+
+OK (skipped=1)

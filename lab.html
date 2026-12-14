@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPARC | Rotation laboratory</title>
+<style>body{margin:auto;max-width:1080px;background:#f2f6f7;color:#163249;font:15px/1.5 system-ui;padding:3%}article,section{background:white;border:1px solid #d9e3e6;border-radius:10px;padding:18px;margin:14px 0;overflow:auto}h1{font-size:clamp(24px,4vw,40px);margin:0}b,a{color:#087a76}button,input,select{padding:8px;border:1px solid #bad0d8;border-radius:6px;margin:4px;color:inherit;background:white;max-width:145px}button{cursor:pointer;background:#164861;color:white}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #e4edf0;padding:6px}td:first-child{text-align:left;font-weight:bold}svg{width:100%;min-width:590px}small{color:#4f697c}a{margin-right:12px}@media print{button,footer{display:none}}</style>
+<b>SPARC &nbsp; / &nbsp; OBSERVATIONAL ASTROPHYSICS</b><h1>Galactic Rotation Curve Fitter</h1><small>Stephen Amakye · Howard University — Undergraduate Physics Student · Independent, AI-assisted study.<br>SPARC data by Lelli, McGaugh & Schombert (2016). Tables reformatted and modeled. <a href="https://doi.org/10.5281/zenodo.16284118">Source</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+<section>Galaxy <input id="gal" list="list" value="DDO154"><datalist id="list"></datalist><label><input type="checkbox" id="free">Fit stellar M/L</label> <button onclick="run()">Fit all models</button><button onclick="print()">Print report</button><span id="msg"></span>
+<div id="meta"></div></section>
+<article><div id="legend"></div><div id="plot"></div><small>Upper panel shows observed velocities with 1σ errors. Lower panel shows (observed − predicted) / σ. Curves connect measured radii. Dashed components assume fixed M/L.</small>
+<div><select id="model" onchange="controls()"></select><span id="params"></span><button onclick="run(true)">Apply trial</button><button onclick="savePlot()">Save SVG</button></div><div id="trialtext"></div></article>
+<section><b>Optimized fits</b><div id="stats"></div><small>Reduced χ² uses n − k degrees of freedom. Parameter errors are local estimates. A bound, weak constraint or high correlation can invalidate them. Trial values affect plots only.</small><details><summary>Full results and catalog properties</summary><pre id="details"></pre></details></section>
+<footer><a href="/results/fits.csv">All fits</a><a href="/results/rankings.csv">Rankings</a><a href="/results/counts.csv">Population counts</a><a href="/data/processed/rings.csv">Rings</a></footer>
+<script>
+const get=id=>document.getElementById(id), colors=['#667788','#d25b22','#008578','#7352be','#c13976','#879999','#b38b40','#5080b1'], names=GALAXIES;
+get('list').innerHTML=names.map(g=>'<option>'+g+'</option>').join('');
+let obj,hidden=new Set(),seq=0;
+const fmt=x=>x==null?'—':Number(x.toPrecision(4));
+async function run(trial=false){
+ const id=++seq,g=get('gal').value;
+ if(!names.includes(g)){get('msg').textContent=' Choose a listed galaxy';return}
+ get('msg').textContent=' Fitting…';
+ let t=null;
+ if(trial){
+   t={model:get('model').value,values:Object.fromEntries([...get('params').querySelectorAll('input')].map(x=>[x.name,+x.value]))};
+   for(let [key,x] of Object.entries(t.values)){
+     const [min,max]={rho:[1e3,1e11],rs:[.05,300],ml:[.1,1.2],alpha:[.08,1]}[key];
+     if(x<min*(1-1e-12)||x>max*(1+1e-12)){get('msg').textContent=key+' range '+min+' to '+max;return}
+   }
+ }
+ try{
+ const r=await fetch('/fit?'+new URLSearchParams({g,free:get('free').checked,trial:JSON.stringify(t)}));
+ if(!r.ok)throw Error();
+ const result=await r.json();if(id!==seq)return;obj=result;
+ const m=obj.properties;
+ get('msg').textContent=' '+g+' · '+obj.data.length+' rings';
+ get('meta').textContent='D '+m.D+' Mpc   /   inclination '+m.inc+'°   /   L '+m.L+' × 10⁹ L☉   /   effective brightness '+m.SB+' L☉/pc²   /   T '+m.T+'   /   Q '+m.Q;
+ get('details').textContent=JSON.stringify(obj,null,2);
+ const fields=['model','chi2','reduced','AIC','AICc','BIC','rho','rs','alpha','ml','flags'];
+ get('stats').innerHTML='<table><tr>'+fields.map(k=>'<th>'+k+'</th>').join('')+'</tr>'+obj.results.map((a,i)=>'<tr style="color:'+colors[i]+'">'+fields.map(k=>'<td>'+(k==='model'?a.model:k==='flags'?(a.status==='ok'?a.flags:a.status):fmt(a[k]))+'</td>').join('')+'</tr>').join('')+'</table>';
+ if(!trial){get('model').innerHTML=obj.results.map(a=>'<option>'+a.model+'</option>').join('');get('model').selectedIndex=2;controls()}
+ get('trialtext').textContent=trial?t.model+' trial χ² = '+fmt(obj.results.find(a=>a.model===t.model).displayChi):'';
+ get('legend').innerHTML=[...obj.results.map(a=>a.model),'Gas','Disk','Bulge'].map((j,i)=>'<label style="color:'+colors[i]+'"><input type="checkbox" '+(hidden.has(i)?'':'checked')+' onchange="toggle('+i+')">'+j+'</label> ').join('');
+ draw()
+ }catch(e){get('msg').textContent=' Check trial values or server connection.'}
+}
+function controls(){
+ let a=obj.results[get('model').selectedIndex];
+ get('params').innerHTML=['rho','rs','alpha','ml'].filter(k=>k in a||k==='ml').map(k=>k+' <input type="number" step="any" min="0" name="'+k+'" value="'+(a[k]??.5)+'">').join(' ')
+}
+function toggle(i){hidden.has(i)?hidden.delete(i):hidden.add(i);draw()}
+function draw(){
+ let d=obj.data, lines=[...obj.results.map(a=>a.curve),... [1,Math.sqrt(.5),Math.sqrt(.7)].map((f,j)=>d.map(x=>x[3+j]*f))];
+ let all=lines.filter((v,i)=>v&&!hidden.has(i)).flat(),lo=Math.min(0,...all),hi=Math.max(...d.map(x=>x[1]+x[2]),...all)*1.05;
+ let maxR=Math.max(...d.map(x=>x[0])),X=r=>75+865*r/maxR,Y=v=>300-265*(v-lo)/(hi-lo);
+ let limit=Math.max(2,...lines.slice(0,5).flatMap((a,i)=>!a||hidden.has(i)?[]:a.map((v,j)=>Math.abs((d[j][1]-v)/d[j][2])))),Z=z=>405-z*60/limit;
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 530" font-family="sans-serif" font-size="13" fill="#18384e"><rect width="990" height="530" fill="white"/>';
+ const text=(x,y,t)=>s+='<text x="'+x+'" y="'+y+'">'+t+'</text>',line=(x,y,u,v,c='#dce5e9')=>s+='<path stroke="'+c+'" d="M'+x+' '+y+' L'+u+' '+v+'"/>';
+ text(10,18,obj.galaxy+'   ·   km/s');text(10,329,'Residual / σ');text(447,519,'Radius (kpc)');
+ for(let j=0;j<=5;j++){let v=lo+j*(hi-lo)/5;line(75,Y(v),940,Y(v));text(9,Y(v)+4,fmt(v));text(X(maxR*j/5)-8,490,fmt(maxR*j/5))}
+ for(let v of [-limit,0,limit]){line(75,Z(v),940,Z(v));text(8,Z(v)+4,fmt(v))}
+ lines.forEach((a,i)=>{if(!a||hidden.has(i))return;
+ for(let z of i<5?[false,true]:[false])s+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2" stroke-dasharray="'+(i>=5?'5 4':'none')+'" points="'+a.map((v,j)=>X(d[j][0])+','+(z?Z((d[j][1]-v)/d[j][2]):Y(v))).join(' ')+'"/>';
+ });
+ d.forEach(([r,v,e])=>{line(X(r),Y(v-e),X(r),Y(v+e),'#18384e');s+='<circle cx="'+X(r)+'" cy="'+Y(v)+'" r="3"><title>'+r+' kpc, '+v+' ± '+e+' km/s</title></circle>'});
+ get('plot').innerHTML=s+'</svg>'
+}
+function savePlot(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([get('plot').innerHTML],{type:'image/svg+xml'}));a.download=obj.galaxy+'.svg';a.click()}
+get('gal').onchange=()=>run();get('free').onchange=()=>run();run()
+</script></html>
