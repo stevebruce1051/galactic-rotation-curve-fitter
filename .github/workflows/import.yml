@@ -1,0 +1,24 @@
+name: Import verified SPARC release
+on:
+  push:
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archive and publish source tree
+        run: |
+          echo '732f79ef64012eb777e05e85f30418b870759d563d5993e9db4383aa29ed7afb  Galactic-Rotation-Curve-Fitter.zip' | sha256sum -c -
+          unzip -q Galactic-Rotation-Curve-Fitter.zip -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/galactic-rotation-curve-fitter"
+          sha256sum -c SHA256SUMS.txt
+          rsync -a --exclude=.github ./ "$GITHUB_WORKSPACE/"
+          cd "$GITHUB_WORKSPACE"
+          git rm Galactic-Rotation-Curve-Fitter.zip
+          git add .
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish verified SPARC observations, models, results, tests and documentation'
+          git push origin HEAD:main
