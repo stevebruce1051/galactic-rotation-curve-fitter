@@ -16,13 +16,22 @@ jobs:
       - run: python -m pip check
       - run: python -m unittest discover -v
       - run: node tests/viewer.cjs
+      - name: Smoke test both workspaces
+        run: |
+          python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+          at = AppTest.from_file('app.py', default_timeout=45).run()
+          assert not at.exception, at.exception
+          at.radio[0].set_value('Population').run()
+          assert not at.exception, at.exception
+          PY
       - run: python -m playwright install --with-deps chromium
       - run: |
           python -m streamlit run app.py --server.port 8501 > streamlit.log 2>&1 &
           pid=$!
           trap 'kill "$pid" || true' EXIT
           curl --retry 20 --retry-delay 2 --retry-connrefused --fail http://localhost:8501/_stcore/health
-          python tests/browser_check.py
+          python tests/browser_check.py || { cat streamlit.log; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
