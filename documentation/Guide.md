@@ -74,4 +74,4 @@ Notebook 02 asks whether selecting a different inner sample changes the result. 
 
 Suggested extension. Replace the fixed 2 kpc cutoff with one disk scale length using Rd from the catalog. Exclude missing or nonpositive scale lengths explicitly. Require at least three rings by each definition. Pair galaxy IDs, count reversals and examine their brightness and resolution. Record the rule before viewing the result. Preserve a table of excluded objects and reasons.
 
-Before discussing the project, reproduce one curve, derive one limiting case, change one assumption, run the tests and explain one failed fit. Keep a dated research log that distinguishes your own decisions from generated code.
+Before discussing the project, reproduce one curve, derive one limiting case, change one assumption, run the tests and explain one failed fit. Keep a dated research log of your decisions and results.

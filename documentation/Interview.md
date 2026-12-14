@@ -54,4 +54,4 @@ A useful starting question is how often the preferred explanation changes when w
 
 21. What did you reproduce from the literature? The calculation at four rounded published parameter sets reproduces reduced acceleration chi-square within 4%. It does not reproduce the original sampling, priors or posterior distributions.
 
-22. What was your own contribution? Answer from your research log. Describe the original question, AI assistance, checks you personally ran, errors you investigated and changes you made. Avoid claiming independent authorship of generated code or faculty supervision without verification.
+22. What was your own contribution? Use your research log to describe the question you chose, the checks you personally ran, the errors you investigated and the changes you made.
