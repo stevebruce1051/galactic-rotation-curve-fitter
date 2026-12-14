@@ -8,6 +8,12 @@ Independent work. This project is not an official Howard University research pro
 
 An independent computational astrophysics study of 175 SPARC disk galaxies. Fit Newtonian stars and gas, NFW, Burkert, Einasto and an algebraic MOND relation to the same observed velocities. Inspect every residual and ask how stable the lowest information score is.
 
+[Open the Streamlit application](https://galactic-rotation-curve-fitter.streamlit.app/) · [Browser test run](https://github.com/stevebruce1051/galactic-rotation-curve-fitter/actions/runs/49208463660)
+
+![DDO154 in the Streamlit laboratory](laboratory.png)
+
+[Population workspace](population.png) · [Mobile layout](mobile.png) · Chromium screenshots captured in GitHub Actions.
+
 ## Start in one minute
 
 Extract the ZIP first. Open **Explore.html** in a modern browser. It embeds both nominal result sets and runs trial calculations locally. Pick DDO154, hide Stars+gas and MOND using the legend, then compare Burkert and Einasto. Turn on Fit stellar M/L to load the second set. The CSV links need the extracted directory structure.
@@ -86,7 +92,7 @@ The report generator contains reviewed narrative and numerical summaries for thi
 
 ## Validation status
 
-See documentation/Validation.md. The Python analysis and standalone JavaScript comparisons were executed. Streamlit, optional SciPy checks, live Jupyter UI and pytest were unavailable in the build environment. The HTTP test requires local socket permission. Keep this distinction when discussing the project.
+See documentation/Validation.md. The Python analysis and standalone JavaScript comparisons were executed. GitHub Actions subsequently passed the Python suite, offline viewer checks, Streamlit AppTest for both views and Chromium checks at desktop and mobile widths on Python 3.12. The optional SciPy script, live Jupyter UI and pytest were not part of that run. The cloud environment also supports a separate NumPy pin for Python 3.13.
 
 ## Attribution
 

@@ -2,7 +2,11 @@
 
 Stephen Amakye · Independent undergraduate project
 
-## First release
+## Project links
+
+[GitHub](https://github.com/stevebruce1051/galactic-rotation-curve-fitter) · [Streamlit](https://galactic-rotation-curve-fitter.streamlit.app/)
+
+## First release or redeployment
 
 Use Python 3.12. Run commands inside the extracted galactic-rotation-curve-fitter directory. The application reads bundled SPARC tables and computed CSVs. Visitors need no API key, paid account, database or secrets. No user uploads are accepted. Only app.py is the cloud entry point. offline.py is for trusted local use only.
 
@@ -32,4 +36,4 @@ After scientific changes regenerate affected outputs in README order. Check the 
 
 ## Known limits
 
-This release was prepared without access to the Python package index. The live Streamlit install and screenshot workflow still require an online run. The project includes the earlier study results and their validation record. Those tests do not establish that a cloud deployment is healthy.
+GitHub Actions run 49208463660 passed the Streamlit checks and generated the three included screenshots. If Cloud provisions Python 3.13, requirements.txt selects NumPy 2.2.6. Verify the actual runtime in Manage app logs. The project includes the earlier study results and their validation record. Those tests do not establish that a cloud deployment is healthy.

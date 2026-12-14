@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED
 from hashlib import sha256
 folders='analysis data documentation figures models notebooks research_report results tests'.split()
-paths=list(Path('.').glob('*.py'))+[Path(x) for x in '.gitignore .gitattributes .streamlit/config.toml .github/workflows/checks.yml DEPLOY.md requirements-research.txt README.md requirements.txt LICENSE Explore.html lab.html trial.js'.split()]
+paths=list(Path('.').glob('*.py'))+[Path(x) for x in '.gitignore .gitattributes .streamlit/config.toml .github/workflows/checks.yml DEPLOY.md requirements-research.txt laboratory.png mobile.png population.png README.md requirements.txt LICENSE Explore.html lab.html trial.js'.split()]
 for folder in folders:
     paths.extend(p for p in Path(folder).rglob('*') if p.is_file() and not any(part.startswith('.') or part=='__pycache__' for part in p.parts))
 paths=sorted(paths)
