@@ -1,39 +1,25 @@
-# Cloud release and maintenance
+# Runtime and deployment
 
-Stephen Amakye · Independent undergraduate project
+[Public application](https://galactic-rotation-curve-fitter.streamlit.app/) · [Continuous integration](https://github.com/stevebruce1051/galactic-rotation-curve-fitter/actions/workflows/checks.yml)
 
-## Project links
+Streamlit Community Cloud serves `app.py` from the repository root on `main`. The public application reads bundled observations and precomputed population tables. No paid API, external database or secrets are required. The optional `offline.py` server binds only to loopback.
 
-[GitHub](https://github.com/stevebruce1051/galactic-rotation-curve-fitter) · [Streamlit](https://galactic-rotation-curve-fitter.streamlit.app/)
+## Configuration
 
-## First release or redeployment
+Use the [local setup](README.md#local-execution) for development. Python 3.12 is used in CI. The cloud configuration also supports Python 3.13 through the conditional NumPy pin in `requirements.txt`. The theme and server settings are in `.streamlit/config.toml`. Research dependencies are isolated in `requirements-research.txt`.
 
-Use Python 3.12. Run commands inside the extracted galactic-rotation-curve-fitter directory. The application reads bundled SPARC tables and computed CSVs. Visitors need no API key, paid account, database or secrets. No user uploads are accepted. Only app.py is the cloud entry point. offline.py is for trusted local use only.
+In [Community Cloud](https://share.streamlit.io/), a fresh deployment uses **Create app**, **Deploy from repo**, repository `stevebruce1051/galactic-rotation-curve-fitter`, branch `main`, entry point `app.py`. Select the Python version in Advanced settings. Check the effective runtime in the build logs.
 
-1. Sign in to GitHub. In GitHub Desktop choose File > Add Local Repository for the prepared local Git checkout. If using a freshly extracted ZIP, choose the option to create a repository in the extracted folder, keep the existing README and license and commit the files. Ensure app.py is at the top level, alongside requirements.txt and the .streamlit, .github, models, analysis, data and results directories.
-2. Choose Publish repository. Use galactic-rotation-curve-fitter and clear Keep this code private. Choose the personal account. Avoid publishing the ZIP or a parent directory.
-3. On GitHub inspect Actions > Application checks. Review the run and download application-screenshots. The workflow installs the runtime, runs Python and JavaScript checks, starts Streamlit and exercises the real dashboard in Chromium. Keep the laboratory, population and mobile screenshots with the release or add reviewed PNGs under documentation/images. No screenshots are represented as tested before that run.
-4. Go to https://share.streamlit.io and sign in with GitHub. Choose Create app and deploy from a public GitHub repository. Select the repository, main and app.py. In Advanced settings choose Python 3.12. Leave secrets blank. Pick an available subdomain and select Deploy. Check sharing is public.
-5. Open the resulting app and repository in a signed-out private browser. Confirm DDO154 loads, compare the fixed Burkert chi-square of about 12.44, toggle stellar M/L, change galaxy, adjust a parameter, switch to Population and download a CSV. Check a phone-sized display. Copy the actual URLs only after these checks. Add the app link to the repository About field and README.
+## Verification and updates
 
-## Command line alternative for a fresh ZIP
+The [workflow](.github/workflows/checks.yml) installs dependencies, checks their compatibility, runs the Python and JavaScript suites, exercises both workspaces through Streamlit AppTest and captures desktop and mobile Chromium screenshots. The artifact includes the application log.
 
-Create an empty public repository at https://github.com/new without generating README, .gitignore or license. Run these commands from inside the extracted project directory. Replace YOUR-USERNAME with your GitHub username. Git may ask you to configure your public commit name and email. Use your GitHub no-reply address for privacy.
+For local browser checks, start Streamlit and run the following in a second terminal from the same environment.
 
-    git init -b main
-    git add .
-    git commit -m "Publish Galactic Rotation Curve Fitter"
-    git remote add origin https://github.com/YOUR-USERNAME/galactic-rotation-curve-fitter.git
-    git push -u origin main
+    python -m pip install playwright
+    python -m playwright install chromium
+    python tests/browser_check.py
 
-For a checkout that already has the local commit, skip the first three commands. Use browser authentication through Git Credential Manager. Never place tokens in files, chat, or the remote URL.
+After a model or data change, regenerate the outputs in the [reproduction sequence](README.md#reproducibility) and reconcile the report tables against the new results. Run `python package_release.py` to generate the source archive and checksums. New distribution files require explicit inclusion in the packaging list.
 
-## Updates
-
-Work on a branch. Run python -m unittest discover -v and node tests/viewer.cjs. For browser verification install playwright, run python -m playwright install chromium, start Streamlit and run python tests/browser_check.py from a second terminal. The same script accepts the live app URL as its first argument.
-
-After scientific changes regenerate affected outputs in README order. Check the report text and tables manually. Rebuild Explore.html after template or fit changes. Run python package_release.py to refresh hashes and make a ZIP. Commit only reviewed files, open a pull request and check Actions. Merging to main updates the connected deployment. Check Cloud logs and repeat the anonymous smoke test. Revert the last change with a new commit if needed. Before updating Python or any dependency, run the workflow against the intended versions.
-
-## Known limits
-
-GitHub Actions run 49208463660 passed the Streamlit checks and generated the three included screenshots. If Cloud provisions Python 3.13, requirements.txt selects NumPy 2.2.6. Verify the actual runtime in Manage app logs. The project includes the earlier study results and their validation record. Those tests do not establish that a cloud deployment is healthy.
+Changes on main trigger deployment. Verify the public URL after the build, including DDO154, stellar normalization, population filters and CSV export. For the bundled release the fixed Burkert chi-square for DDO154 is approximately 12.44. If a deployment regresses, inspect the logs and revert the affected commit through a new commit.
