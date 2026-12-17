@@ -1,16 +1,25 @@
-# Verification log
+# Numerical validation and integration tests
 
-The batch ran with CPython 3.15 on Windows. ReportLab in a separate bundled Python environment generated the vector PDFs. Dependency ranges are installation guidance, not a frozen recreation of that machine.
+## Reference calculation
 
-- 175 catalog rows and 3,391 rings. All seven cases completed. See results/summary.txt for status counts and results/tests.txt for the unittest log.
-- Six initial tests passed before adding Einasto and MOND. The final Python test suite ran 12 tests. Eleven passed. The loopback HTTP request was denied by Windows socket policy (10013) and is recorded as skipped. The test remains active on machines permitting loopback.
-- The integration test compares midpoint quadrature of density against closed-form masses at three radii. The noiseless recovery test uses 30 radii, known density and scale, and Einasto shape 0.27. This checks implementation, not coverage of intervals on noisy data.
-- The standalone JavaScript test executes the drawing code against a minimal DOM substitute and checks every nominal velocity against Python within 0.0001 km/s. See results/viewer.txt. This is not end-to-end browser testing.
-- Both notebook files were executed cell by cell in separate namespaces with run_notebooks.py. No Jupyter kernel launch was tested. PDF pages were rasterized and visually inspected.
-- app.py was compiled, but Streamlit and Plotly could not be installed here. SciPy and pytest were also unavailable. check_scipy.py provides an optional local least-squares and integration cross-check. The core runs use a pure Python solver.
-- The nominal and perturbed rankings include flagged but finite fits. Flagged winners must be inspected individually. The charts omit weak intervals only when explicitly stated.
+The reference run used CPython 3.15 on Windows for the standard-library solver and a separate ReportLab environment for vector PDFs. [Continuous integration](https://github.com/stevebruce1051/galactic-rotation-curve-fitter/actions/workflows/checks.yml) runs on Linux with Python 3.12.
+
+The 175 galaxies, five models and seven scenarios yielded 6,125 evaluations. Of these, 6,094 succeeded, 21 were invalid, six reached the iteration cap and four lacked sufficient observations. Failures remain in [fits.csv](../results/fits.csv). The primary rankings include finite fits with warnings.
+
+## Numerical checks
+
+- Midpoint integration of the density at three radii tests the halo mass expressions. Noiseless synthetic curves test parameter recovery for all three halos and a separate stellar normalization test checks interval ordering.
+- The [seeded experiment](../simulation.py) uses 100 synthetic Burkert curves per radial range, 24 measurements each and a true scale radius of 4 kpc. With coverage to 30 kpc, the median estimate was 4.012 kpc and 91 of 100 scale intervals covered the truth. With coverage to 1.5 kpc, only 79 scale intervals were available and 72 covered the truth. The latter median of 3.276 kpc is conditional on interval availability. See [simulation results](../results/simulation.txt).
+- [check_scipy.py](../check_scipy.py) provides optional quadrature and local least-squares refinements. These checks are separate from the standard test run.
+
+## Software verification
+
+The [initial Windows test record](../results/tests.txt) contains 11 passes and one loopback permission skip. [Subsequent Linux checks](https://github.com/stevebruce1051/galactic-rotation-curve-fitter/actions/runs/49208463660) passed the Python suite, Streamlit workspaces and Chromium smoke tests. Visual smoke tests check availability of controls and plots. They do not establish parameter identifiability.
+
+The [JavaScript check](../tests/viewer.cjs) compares 33,584 velocities to Python within 0.0001 km/s across 350 galaxy and stellar-normalization combinations. The two analysis notebooks execute through `run_notebooks.py` with separate Python namespaces. The [test suite](../tests/) also checks the catalog, geometry scalings, residuals and information scores.
 
 ## Published benchmark
+
 
 Li, McGaugh, Lelli & Schombert (2018), A&A 615 A3, equation 6 and individual-fit table, https://arxiv.org/pdf/1803.00022 . The four bulgeless examples use their rounded disk M/L, distance and inclination. Radius cancels from (gobs - gmodel)/sigma_g = (Vobs² - Vmodel²)/(2 Vobs sigma_v). Divide the sum of squares by n - 3. See results/replay.csv.
 
